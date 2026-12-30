@@ -1129,19 +1129,74 @@
     .sens-cell-warn { color: var(--yellow); }
     .sens-cell-bad  { color: var(--red); }
 
+    /* ── Zillow search helper ── */
+    .zillow-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 11.5px; font-weight: 500; padding: 5px 10px;
+      background: #006aff11; border: 1px solid #006aff44;
+      border-radius: var(--radius-sm); cursor: pointer; color: #006aff;
+      font-family: inherit; white-space: nowrap; text-decoration: none;
+    }
+    .zillow-btn:hover { background: #006aff22; }
+    .zillow-paste-panel {
+      margin-top: 8px; padding: 10px 12px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); display: none; gap: 8px; flex-direction: column;
+    }
+    .zillow-paste-panel.open { display: flex; }
+    .zillow-paste-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .zillow-paste-row label { font-size: 11.5px; color: var(--text-muted); min-width: 110px; }
+    .zillow-paste-row input {
+      flex: 1; min-width: 90px; max-width: 140px; font-size: 12px; padding: 4px 8px;
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      background: var(--surface); color: var(--text); font-family: 'SF Mono','Fira Code',Menlo,monospace;
+    }
+    .zillow-paste-row input:focus { outline: none; border-color: var(--accent); }
+    .btn-zillow-apply {
+      font-size: 11.5px; padding: 5px 12px; background: var(--accent); color: white;
+      border: none; border-radius: var(--radius-sm); cursor: pointer; font-family: inherit;
+    }
+    .btn-zillow-apply:hover { opacity: 0.88; }
+
     /* ── Print styles ── */
     @media print {
-      body { background: white; }
-      .inputs-panel { display: none !important; }
+      /* ─ Layout ─ */
+      body { background: white; font-size: 11px; }
+      .inputs-panel, .compare-bar, .mpls-section, .compare-section,
+      footer, .btn-print, .btn-copy-link, .save-btn, .compare-btn,
+      .zillow-btn, .zillow-paste-panel, .rent-adjuster,
+      #btn-view-compare, #btn-save-prop, #btn-copy-link { display: none !important; }
       .calculator-shell { display: block !important; }
-      .outputs-panel { width: 100% !important; }
-      .compare-bar, .mpls-section, .compare-section, footer { display: none !important; }
-      .out-card { box-shadow: none !important; border: 1px solid #ccc !important; break-inside: avoid; }
-      #amort-body { display: block !important; }
-      #sell-card { display: block !important; }
-      .card-header { background: #f5f5f5 !important; }
-      .btn-print { display: none !important; }
-      details { open: true; }
+      .outputs-panel { width: 100% !important; max-width: 100% !important; padding: 0 !important; }
+      .address-field { flex: 1; }
+      .address-field input { border: none !important; font-size: 13px !important; font-weight: 500; padding: 0; }
+
+      /* ─ Hide all output cards, then whitelist ─ */
+      .out-card { display: none !important; }
+      #card-financing { display: block !important; break-inside: avoid; }
+      #sensitivity-card { display: block !important; break-inside: avoid; }
+
+      /* ─ Verdict card: always show ─ */
+      .verdict-card { break-inside: avoid; }
+
+      /* ─ Effective monthly cost box: show inline under financing ─ */
+      #card-monthly { display: block !important; }
+
+      /* ─ Card styling ─ */
+      .out-card { box-shadow: none !important; border: 1px solid #ddd !important; }
+      .verdict-card { box-shadow: none !important; border: 1px solid #ddd !important; }
+      .card-header { background: #f8f8f8 !important; color: #333 !important; }
+
+      /* ─ Sensitivity: highlight current row in grey for print ─ */
+      .sens-table tr.sens-current td { background: #e8e8e8 !important; }
+
+      /* ─ Print footer ─ */
+      .print-footer { display: block !important; }
+    }
+    .print-footer {
+      display: none;
+      text-align: center; font-size: 10px; color: #999;
+      border-top: 1px solid #eee; margin-top: 20px; padding-top: 8px;
     }
     .btn-print {
       padding: 6px 14px; background: var(--surface); color: var(--text-muted);
@@ -1157,8 +1212,27 @@
 <header>
   <div class="header-inner">
     <h1>Minneapolis Property Cost Estimator</h1>
-    <div class="address-field" style="flex:1; min-width:160px; max-width:360px;">
-      <input type="text" id="property-address" placeholder="e.g. 1234 Nicollet Ave S, Minneapolis" autocomplete="off">
+    <div style="flex:1; min-width:160px; max-width:420px; display:flex; flex-direction:column; gap:0;">
+      <div style="display:flex; align-items:center; gap:7px;">
+        <div class="address-field" style="flex:1;">
+          <input type="text" id="property-address" placeholder="e.g. 1234 Nicollet Ave S, Minneapolis" autocomplete="off" oninput="updateZillowLink()">
+        </div>
+        <a id="zillow-search-btn" class="zillow-btn" href="#" target="_blank" rel="noopener" onclick="return openZillow()" title="Search this address on Zillow">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          Zillow
+        </a>
+        <button class="zillow-btn" onclick="toggleZillowPanel()" id="btn-zillow-paste" title="Paste Zestimate + rent estimate">↙ Paste values</button>
+      </div>
+      <div class="zillow-paste-panel" id="zillow-paste-panel">
+        <div style="font-size:11px; color:var(--text-muted); line-height:1.5;">Look up the address on Zillow, then paste the Zestimate and Rent Zestimate here:</div>
+        <div class="zillow-paste-row">
+          <label>Zestimate ($)</label>
+          <input type="number" id="zillow-zestimate" placeholder="e.g. 395000" step="1000">
+          <label>Rent Zestimate ($/mo)</label>
+          <input type="number" id="zillow-rent" placeholder="e.g. 1850" step="50">
+          <button class="btn-zillow-apply" onclick="applyZillowValues()">Apply →</button>
+        </div>
+      </div>
     </div>
     <button class="btn-print" onclick="window.print()">🖨️ Print / Save PDF</button>
   </div>
@@ -1699,7 +1773,7 @@
       </div>
 
       <!-- Card: Financing Summary -->
-      <div class="out-card">
+      <div class="out-card" id="card-financing">
         <div class="card-header">Financing Summary</div>
         <div class="card-body">
           <div class="line-items">
@@ -1822,7 +1896,7 @@
             </div>
           </div>
 
-          <div class="net-cost-box">
+          <div class="net-cost-box" id="card-monthly">
             <div class="nc-label">Your Effective Monthly Rent</div>
             <div class="nc-value" id="o-net">—</div>
             <div class="nc-sub" id="o-net-sub">Enter values above to calculate</div>
@@ -4744,6 +4818,9 @@
     // Load from URL hash if present
     loadFromHash();
 
+    // Print footer + Zillow link init
+    initExtras();
+
     // Initial render
     updateUI();
   });
@@ -4955,6 +5032,56 @@
     if (params['loanterm']) activeTerm = parseInt(params['loanterm']) || 30;
     if (params['agentpayer'] === 'buyer') setAgentPayer('buyer');
   }
+  // ─────────────────────────────────────────────────────────────
+  // Zillow search helpers
+  // ─────────────────────────────────────────────────────────────
+  function updateZillowLink() {
+    var addr = (el('property-address') || {}).value || '';
+    var btn = el('zillow-search-btn');
+    if (btn) btn.href = addr.trim()
+      ? 'https://www.zillow.com/homes/' + encodeURIComponent(addr.trim()) + '_rb/'
+      : '#';
+  }
+
+  function openZillow() {
+    var addr = (el('property-address') || {}).value || '';
+    if (!addr.trim()) return false;
+    window.open('https://www.zillow.com/homes/' + encodeURIComponent(addr.trim()) + '_rb/', '_blank', 'noopener');
+    return false;
+  }
+
+  function toggleZillowPanel() {
+    var panel = el('zillow-paste-panel');
+    if (panel) panel.classList.toggle('open');
+  }
+
+  function applyZillowValues() {
+    var z = parseFloat((el('zillow-zestimate') || {}).value);
+    var r = parseFloat((el('zillow-rent')     || {}).value);
+    var applied = false;
+    if (z > 0) {
+      var pp = el('purchase-price');
+      if (pp) { pp.value = Math.round(z / 1000) * 1000; applied = true; }
+    }
+    if (r > 0) {
+      var mr = el('monthly-rent');
+      if (mr) { mr.value = Math.round(r / 50) * 50; applied = true; }
+    }
+    if (applied) {
+      updateUI();
+      var panel = el('zillow-paste-panel');
+      if (panel) panel.classList.remove('open');
+    }
+  }
+
+  // Print footer date + Zillow link init (run after hash load in existing DOMContentLoaded)
+  function initExtras() {
+    var pf = el('print-footer');
+    if (pf) pf.textContent = 'Minneapolis Property Cost Estimator · Generated ' + new Date().toLocaleDateString('en-US', {year:'numeric',month:'long',day:'numeric'});
+    updateZillowLink();
+  }
 </script>
+
+<div class="print-footer" id="print-footer"></div>
 </body>
 </html>
