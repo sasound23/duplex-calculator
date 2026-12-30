@@ -471,6 +471,56 @@
     .s-red    .score-desc { color: #991b1b; }
     .s-neutral .score-desc { color: var(--text-muted); }
 
+    /* ── Sensitivity Analysis ── */
+    .sa-section-title {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.5px;
+      text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px;
+    }
+    .sa-divider { border: none; border-top: 1px solid var(--border); margin: 14px 0; }
+
+    /* Tornado chart */
+    .tornado-chart { display: flex; flex-direction: column; gap: 4px; }
+    .tornado-row { display: grid; grid-template-columns: 120px 1fr 56px; align-items: center; gap: 6px; }
+    .tornado-label { font-size: 11.5px; color: var(--text); text-align: right; line-height: 1.3; }
+    .tornado-track { position: relative; height: 22px; }
+    .tornado-center {
+      position: absolute; left: 50%; top: 0; bottom: 0;
+      width: 1px; background: var(--border); z-index: 1;
+    }
+    .tornado-bar-dn {
+      position: absolute; right: 50%; top: 4px; bottom: 4px;
+      background: var(--red-bg); border: 1px solid var(--red-border);
+      border-radius: 3px 0 0 3px; min-width: 2px;
+    }
+    .tornado-bar-up {
+      position: absolute; left: 50%; top: 4px; bottom: 4px;
+      background: var(--green-bg); border: 1px solid var(--green-border);
+      border-radius: 0 3px 3px 0; min-width: 2px;
+    }
+    .tornado-vals { font-size: 10px; color: var(--text-muted); font-family: 'SF Mono', Monaco, monospace; line-height: 1.3; text-align: left; }
+    .tornado-axis { display: grid; grid-template-columns: 120px 1fr 56px; gap: 6px; margin-top: 4px; }
+    .tornado-axis-track { position: relative; display: flex; justify-content: space-between; padding: 0 0; }
+    .tornado-axis-label { font-size: 9.5px; color: var(--text-xs); font-family: 'SF Mono', Monaco, monospace; }
+
+    /* Monte Carlo */
+    .mc-percentile-row { display: flex; gap: 10px; margin-bottom: 12px; }
+    .mc-pct-box {
+      flex: 1; text-align: center; padding: 8px 4px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+    .mc-pct-lbl { font-size: 10px; color: var(--text-muted); margin-bottom: 3px; }
+    .mc-pct-val { font-size: 15px; font-weight: 700; font-family: 'SF Mono', Monaco, monospace; }
+    .mc-canvas-wrap { border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; background: var(--surface-2); }
+    .mc-run-btn {
+      background: var(--accent); color: #fff; border: none; border-radius: var(--radius-sm);
+      padding: 5px 14px; font-size: 12px; font-weight: 600; cursor: pointer;
+      font-family: inherit; white-space: nowrap;
+    }
+    .mc-run-btn:hover { background: #1d4ed8; }
+    .mc-run-btn:disabled { background: var(--text-muted); cursor: default; }
+    .mc-note { font-size: 10.5px; color: var(--text-xs); line-height: 1.5; margin-top: 8px; }
+
     /* ── Minneapolis resources ── */
     .mpls-section {
       margin-top: 24px;
@@ -1019,6 +1069,66 @@
       font-weight: 700;
     }
 
+    /* ── Address field ── */
+    .address-field input {
+      font-size: 13px; padding: 5px 10px; border: 1px solid var(--border);
+      border-radius: var(--radius-sm); background: var(--surface-2); color: var(--text);
+      font-family: inherit; min-width: 160px; max-width: 340px; width: 100%;
+    }
+    .address-field input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px #bfdbfe55; }
+    .address-field input::placeholder { color: var(--text-xs); }
+
+    /* ── Copy link button ── */
+    .btn-copy-link {
+      font-size: 11.5px; font-weight: 500; padding: 5px 11px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); cursor: pointer; color: var(--text-muted);
+      font-family: inherit; white-space: nowrap;
+    }
+    .btn-copy-link:hover { background: var(--accent-light); color: var(--accent); border-color: #93c5fd; }
+    .btn-copy-link.copied { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
+
+    /* ── Verdict card ── */
+    .verdict-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); box-shadow: var(--shadow); overflow: hidden; margin-bottom: 16px;
+    }
+    .verdict-grade-row { display: flex; align-items: center; gap: 14px; padding: 14px 16px 10px; }
+    .grade-badge {
+      font-size: 20px; font-weight: 800; min-width: 48px; height: 48px;
+      border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; letter-spacing: -0.5px;
+    }
+    .grade-a  { background: #dcfce7; color: #15803d; }
+    .grade-b  { background: #dbeafe; color: #1d4ed8; }
+    .grade-c  { background: #fef3c7; color: #b45309; }
+    .grade-d  { background: #fee2e2; color: #b91c1c; }
+    .grade-na { background: var(--neutral-bg); color: var(--neutral); }
+    .verdict-title-wrap { flex: 1; min-width: 0; }
+    .verdict-main-title { font-size: 14px; font-weight: 700; line-height: 1.3; }
+    .verdict-sub-title  { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+    .verdict-bullets { padding: 0 16px 14px; display: flex; flex-direction: column; gap: 7px; }
+    .verdict-bullet { font-size: 12px; line-height: 1.55; display: flex; gap: 8px; align-items: flex-start; }
+    .vb-icon { flex-shrink: 0; }
+
+    /* ── Sensitivity table ── */
+    .sens-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+    .sens-table th {
+      padding: 6px 8px; text-align: center; color: var(--text-muted);
+      font-weight: 500; font-size: 11px; border-bottom: 1px solid var(--border);
+    }
+    .sens-table th.row-label { text-align: left; }
+    .sens-table td {
+      padding: 5px 8px; text-align: center; border-bottom: 1px solid var(--border);
+      font-family: 'SF Mono','Fira Code',Menlo,monospace;
+    }
+    .sens-table td.row-label { text-align: left; font-family: inherit; color: var(--text-muted); font-size: 11px; }
+    .sens-table tr.sens-current td { background: var(--accent-light); font-weight: 600; color: var(--text); }
+    .sens-table tr.sens-current td.row-label { color: var(--accent); }
+    .sens-cell-good { color: var(--green); }
+    .sens-cell-warn { color: var(--yellow); }
+    .sens-cell-bad  { color: var(--red); }
+
     /* ── Print styles ── */
     @media print {
       body { background: white; }
@@ -1047,6 +1157,9 @@
 <header>
   <div class="header-inner">
     <h1>Minneapolis Property Cost Estimator</h1>
+    <div class="address-field" style="flex:1; min-width:160px; max-width:360px;">
+      <input type="text" id="property-address" placeholder="e.g. 1234 Nicollet Ave S, Minneapolis" autocomplete="off">
+    </div>
     <button class="btn-print" onclick="window.print()">🖨️ Print / Save PDF</button>
   </div>
 </header>
@@ -1303,6 +1416,21 @@
 
         <!-- Duplex mode: single unit rent -->
         <div id="rent-mode-duplex">
+
+          <!-- ── Tenant Strategy Selector ── -->
+          <div id="tenant-strategy-card" style="margin-bottom:14px; padding:10px 12px 10px; background:var(--surface-2); border:1px solid var(--border); border-radius:var(--radius-sm);">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:7px;">
+              <span style="font-size:12px; font-weight:600; color:var(--text);">Tenant Profile <span style="font-size:10.5px; font-weight:400; color:var(--text-muted);">— quick-set vacancy &amp; rent growth</span></span>
+            </div>
+            <div class="toggle-group" style="width:100%;">
+              <button class="toggle-btn" id="ts-btn-student"  onclick="setTenantStrategy('student')"  style="font-size:12px;">🎓 Student</button>
+              <button class="toggle-btn" id="ts-btn-youngpro" onclick="setTenantStrategy('youngpro')" style="font-size:12px;">💼 Young Pro</button>
+              <button class="toggle-btn" id="ts-btn-longterm" onclick="setTenantStrategy('longterm')" style="font-size:12px;">🏡 Long-term</button>
+            </div>
+            <div id="ts-note" style="display:none; font-size:10.5px; color:var(--text-muted); line-height:1.55; margin-top:9px; padding-top:8px; border-top:1px solid var(--border);"></div>
+          </div>
+          <!-- ── / Tenant Strategy Selector ── -->
+
           <div style="margin-bottom:4px;">
             <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
               <span style="font-size:12px; font-weight:500; color:var(--text-muted);">Rent input mode:</span>
@@ -1555,6 +1683,19 @@
       <div class="compare-bar">
         <button class="compare-btn" id="btn-view-compare" onclick="toggleCompare()">Compare Properties <span id="compare-count" style="font-size:10.5px; color:var(--accent);">0 saved</span></button>
         <button class="save-btn" id="btn-save-prop" onclick="openSaveModal()">+ Save This Property</button>
+        <button class="btn-copy-link" id="btn-copy-link" onclick="copyShareLink()" title="Copy a shareable link to this scenario">🔗 Copy Link</button>
+      </div>
+
+      <!-- Card: Deal Verdict -->
+      <div class="verdict-card" id="verdict-card">
+        <div class="verdict-grade-row">
+          <div class="grade-badge grade-na" id="verdict-grade">—</div>
+          <div class="verdict-title-wrap">
+            <div class="verdict-main-title" id="verdict-title">Enter price &amp; rent above to see your verdict</div>
+            <div class="verdict-sub-title" id="verdict-sub">Fill in Purchase Details and Rental Income in the left panel</div>
+          </div>
+        </div>
+        <div class="verdict-bullets" id="verdict-bullets"></div>
       </div>
 
       <!-- Card: Financing Summary -->
@@ -1686,6 +1827,21 @@
             <div class="nc-value" id="o-net">—</div>
             <div class="nc-sub" id="o-net-sub">Enter values above to calculate</div>
           </div>
+        </div>
+      </div>
+
+      <!-- Card: Rate & Rent Sensitivity -->
+      <div class="out-card" id="sensitivity-card" style="display:none;">
+        <div class="card-header">Rate &amp; Rent Sensitivity</div>
+        <div class="card-body">
+          <div style="font-size:11.5px; color:var(--text-muted); margin-bottom:10px; line-height:1.5;">Effective monthly housing cost across rate and rent scenarios. <strong>Blue row</strong> = your current inputs.</div>
+          <div style="overflow-x:auto;">
+            <table class="sens-table">
+              <thead id="sens-thead"></thead>
+              <tbody id="sens-tbody"></tbody>
+            </table>
+          </div>
+          <div style="font-size:10.5px; color:var(--text-xs); margin-top:6px;">All other inputs held constant · Monthly cost = total PITI + expenses − effective rent</div>
         </div>
       </div>
 
@@ -2135,6 +2291,71 @@
           </div>
           <div style="font-size:10.5px; color:var(--text-xs); margin-top:6px; line-height:1.5;">
             Pre-tax estimate · "Total Invested" = initial cash to close + any cumulative monthly out-of-pocket costs where your expenses exceeded rental income · Green rows = break-even or better · Minnesota has no state capital gains exemption separate from the federal exclusion
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════════
+           SENSITIVITY ANALYSIS CARD
+      ════════════════════════════════════════════ -->
+      <div class="out-card" id="sensitivity-card">
+        <div class="card-header">Sensitivity Analysis</div>
+        <div class="card-body">
+
+          <!-- ── Tornado Diagram ── -->
+          <div class="sa-section-title">Tornado — IRR impact of ±20% change in each variable</div>
+          <div id="tornado-empty" style="font-size:12px; color:var(--text-muted); text-align:center; padding:14px 0;">
+            Enter purchase price, interest rate, and rent above to see impact analysis
+          </div>
+          <div id="tornado-chart" class="tornado-chart" style="display:none;"></div>
+          <div id="tornado-axis" class="tornado-axis" style="display:none;">
+            <div></div>
+            <div class="tornado-axis-track">
+              <span class="tornado-axis-label" id="tornado-axis-lo"></span>
+              <span class="tornado-axis-label" style="position:absolute;left:50%;transform:translateX(-50%);" id="tornado-axis-mid"></span>
+              <span class="tornado-axis-label" id="tornado-axis-hi"></span>
+            </div>
+            <div></div>
+          </div>
+          <div id="tornado-baseline-note" style="display:none; font-size:10.5px; color:var(--text-muted); margin-top:6px; line-height:1.5;"></div>
+
+          <hr class="sa-divider">
+
+          <!-- ── Monte Carlo ── -->
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+            <div class="sa-section-title" style="margin-bottom:0;">Monte Carlo — 1,000 random scenarios</div>
+            <button class="mc-run-btn" id="mc-run-btn" onclick="runMonteCarlo()">▶ Run</button>
+          </div>
+
+          <div id="mc-idle" style="font-size:12px; color:var(--text-muted);">
+            Simulates 1,000 scenarios where vacancy, rent, appreciation, expenses, and interest rate all vary randomly within realistic ranges. Shows the spread of possible IRR outcomes.
+          </div>
+
+          <div id="mc-running" style="display:none;">
+            <div style="font-size:12px; color:var(--text-muted); margin-bottom:6px;">Running simulation… <span id="mc-progress-pct">0%</span></div>
+            <div class="mc-progress-bar"><div class="mc-progress-fill" id="mc-progress-fill" style="width:0%"></div></div>
+          </div>
+
+          <div id="mc-results" style="display:none;">
+            <div class="mc-percentile-row">
+              <div class="mc-pct-box">
+                <div class="mc-pct-lbl">10th pct (pessimistic)</div>
+                <div class="mc-pct-val" id="mc-p10">—</div>
+              </div>
+              <div class="mc-pct-box">
+                <div class="mc-pct-lbl">50th pct (median)</div>
+                <div class="mc-pct-val" id="mc-p50">—</div>
+              </div>
+              <div class="mc-pct-box">
+                <div class="mc-pct-lbl">90th pct (optimistic)</div>
+                <div class="mc-pct-val" id="mc-p90">—</div>
+              </div>
+            </div>
+            <div class="mc-canvas-wrap">
+              <canvas id="mc-canvas" width="420" height="130" style="width:100%; height:auto; display:block;"></canvas>
+            </div>
+            <div class="mc-note" id="mc-summary-note"></div>
           </div>
 
         </div>
@@ -2702,6 +2923,23 @@
   }
 
   // ─────────────────────────────────────────────────────────────
+  // Module-level IRR (bisection) — used by calculate() and sensitivity engine
+  // ─────────────────────────────────────────────────────────────
+  function calcIRR(cfs) {
+    function npv(rate) {
+      return cfs.reduce(function(s, cf, i) { return s + cf / Math.pow(1 + rate, i); }, 0);
+    }
+    var lo = -0.5, hi = 5.0;
+    if (npv(lo) * npv(hi) > 0) return null;
+    for (var it = 0; it < 200; it++) {
+      var mid = (lo + hi) / 2;
+      if (npv(mid) > 0) lo = mid; else hi = mid;
+      if (hi - lo < 0.00005) break;
+    }
+    return (lo + hi) / 2 * 100;
+  }
+
+  // ─────────────────────────────────────────────────────────────
   // Calculate
   // ─────────────────────────────────────────────────────────────
   function calculate() {
@@ -2974,19 +3212,6 @@
         if (row.yr === 10 && sell10) cf += sell10.netProceeds;
         irrCFs.push(cf);
       });
-      function calcIRR(cfs) {
-        function npv(rate) {
-          return cfs.reduce(function(s, cf, i) { return s + cf / Math.pow(1 + rate, i); }, 0);
-        }
-        var lo = -0.5, hi = 5.0;
-        if (npv(lo) * npv(hi) > 0) return null;
-        for (var it = 0; it < 200; it++) {
-          var mid = (lo + hi) / 2;
-          if (npv(mid) > 0) lo = mid; else hi = mid;
-          if (hi - lo < 0.00005) break;
-        }
-        return (lo + hi) / 2 * 100;
-      }
       irr = calcIRR(irrCFs);
     }
 
@@ -3023,6 +3248,366 @@
   function el(id) { return document.getElementById(id); }
   function setText(id, val) { var e = el(id); if (e) e.textContent = val; }
 
+  // ─────────────────────────────────────────────────────────────
+  // Sensitivity Analysis Engine
+  // ─────────────────────────────────────────────────────────────
+
+  /**
+   * Lightweight IRR calculator — mirrors the main calculate() projection
+   * but accepts parameter overrides instead of reading the DOM.
+   * Used by both the tornado diagram and Monte Carlo simulation.
+   */
+  function sensitivityIRR(p) {
+    var loan = Math.max(0, p.purchasePrice - p.downPayment);
+    var r = (p.interestRate / 100) / 12;
+    var n = 30 * 12;
+    var pi = 0;
+    if (loan > 0 && p.interestRate > 0) {
+      var f = Math.pow(1 + r, n);
+      pi = loan * (r * f) / (f - 1);
+    } else if (loan > 0) {
+      pi = loan / n;
+    }
+
+    var totalCash = p.totalCashToClose;
+    if (totalCash <= 0 || p.purchasePrice <= 0) return null;
+
+    var irrCFs = [-totalCash];
+    for (var yr = 1; yr <= 10; yr++) {
+      var propVal = p.purchasePrice * Math.pow(1 + p.appreciationRate / 100, yr);
+      var m = yr * 12;
+      var bal = 0;
+      if (loan > 0 && p.interestRate > 0) {
+        var fT = Math.pow(1 + r, n);
+        var fE = Math.pow(1 + r, m);
+        bal = Math.max(0, loan * (fT - fE) / (fT - 1));
+      } else if (loan > 0) {
+        bal = Math.max(0, loan - pi * m);
+      }
+      var rentYr = p.monthlyRent * Math.pow(1 + p.rentGrowthRate / 100, yr - 1)
+                   * 12 * (1 - p.vacancyRate / 100);
+      var costsYr = pi * 12
+                  + p.monthlyOpEx * Math.pow(1 + p.expenseGrowthRate / 100, yr - 1) * 12;
+      var cfYr = rentYr - costsYr;
+      if (yr === 10) {
+        var sellCosts = propVal * p.sellingCostRate + 1500;
+        cfYr += propVal - bal - sellCosts;
+      }
+      irrCFs.push(cfYr);
+    }
+    return calcIRR(irrCFs);
+  }
+
+  // ── Tornado Diagram ──────────────────────────────────────────
+
+  var TORNADO_VARS = [
+    { key: 'monthlyRent',       label: 'Monthly Rent',      sign: 1  },
+    { key: 'appreciationRate',  label: 'Appreciation Rate', sign: 1  },
+    { key: 'vacancyRate',       label: 'Vacancy Rate',      sign: -1 },
+    { key: 'interestRate',      label: 'Interest Rate',     sign: -1 },
+    { key: 'rentGrowthRate',    label: 'Rent Growth',       sign: 1  },
+    { key: 'expenseGrowthRate', label: 'Expense Growth',    sign: -1 }
+  ];
+
+  function runTornado(c) {
+    var chart = el('tornado-chart');
+    var empty = el('tornado-empty');
+    var axis  = el('tornado-axis');
+    var note  = el('tornado-baseline-note');
+    if (!chart || !c.hasData || c.v.purchasePrice <= 0 || c.v.monthlyRent <= 0) {
+      if (chart) chart.style.display = 'none';
+      if (empty) empty.style.display = '';
+      if (axis)  axis.style.display  = 'none';
+      if (note)  note.style.display  = 'none';
+      return;
+    }
+
+    // Build base params from current calculation result
+    var base = {
+      purchasePrice:    c.v.purchasePrice,
+      downPayment:      c.v.downPayment,
+      interestRate:     c.v.interestRate,
+      monthlyRent:      c.v.monthlyRent,
+      vacancyRate:      c.v.vacancyRate,
+      monthlyOpEx:      c.totalMonthlyCosts - c.pi,  // operating expenses (grow with expenseGrowthRate)
+      rentGrowthRate:   c.v.rentGrowthRate,
+      expenseGrowthRate:c.v.expenseGrowthRate,
+      appreciationRate: apprRate,
+      totalCashToClose: c.totalCashToClose,
+      sellingCostRate:  (c.v.sellCommPct / 100) + 0.0033
+    };
+
+    var irrBase = sensitivityIRR(base);
+    if (irrBase === null) {
+      if (chart) chart.style.display = 'none';
+      if (empty) { empty.textContent = 'IRR could not be computed with current inputs'; empty.style.display = ''; }
+      if (axis)  axis.style.display  = 'none';
+      return;
+    }
+
+    // Compute ±20% IRR for each variable
+    var rows = [];
+    TORNADO_VARS.forEach(function(v) {
+      var cur = base[v.key];
+      if (cur === 0) return;
+      var pHigh = {}; for (var k in base) pHigh[k] = base[k];
+      var pLow  = {}; for (var k in base) pLow[k]  = base[k];
+      pHigh[v.key] = cur * 1.20;
+      pLow[v.key]  = cur * 0.80;
+      var irrHigh = sensitivityIRR(pHigh);
+      var irrLow  = sensitivityIRR(pLow);
+      if (irrHigh === null || irrLow === null) return;
+      var upside   = Math.max(irrHigh, irrLow) - irrBase;   // positive
+      var downside = irrBase - Math.min(irrHigh, irrLow);    // positive
+      rows.push({ label: v.label, irrHigh: irrHigh, irrLow: irrLow,
+                  upside: upside, downside: downside,
+                  total: upside + downside });
+    });
+
+    // Sort widest bar first
+    rows.sort(function(a, b) { return b.total - a.total; });
+
+    var maxRange = rows.reduce(function(mx, r) { return Math.max(mx, r.total); }, 0);
+    if (maxRange < 0.01) maxRange = 0.01;
+
+    // Render
+    chart.innerHTML = '';
+    rows.forEach(function(row) {
+      var dnPct = (row.downside / maxRange) * 46;  // % of track half-width
+      var upPct = (row.upside  / maxRange) * 46;
+      var worstIRR  = Math.min(row.irrHigh, row.irrLow);
+      var bestIRR   = Math.max(row.irrHigh, row.irrLow);
+
+      var rowEl = document.createElement('div');
+      rowEl.className = 'tornado-row';
+      rowEl.innerHTML =
+        '<div class="tornado-label">' + row.label + '</div>' +
+        '<div class="tornado-track">' +
+          '<div class="tornado-center"></div>' +
+          '<div class="tornado-bar-dn" style="width:' + dnPct.toFixed(1) + '%"></div>' +
+          '<div class="tornado-bar-up" style="width:' + upPct.toFixed(1) + '%"></div>' +
+        '</div>' +
+        '<div class="tornado-vals">' +
+          (worstIRR >= 0 ? '' : '−') + Math.abs(worstIRR).toFixed(1) + '%<br>' +
+          (bestIRR  >= 0 ? '' : '−') + Math.abs(bestIRR ).toFixed(1) + '%' +
+        '</div>';
+      chart.appendChild(rowEl);
+    });
+
+    // Axis labels
+    var axisRange = (irrBase * maxRange / 100);  // rough range for display
+    var loLabel = (irrBase - rows[0].downside).toFixed(1) + '%';
+    var hiLabel = (irrBase + rows[0].upside).toFixed(1) + '%';
+    setText('tornado-axis-lo',  loLabel);
+    setText('tornado-axis-mid', irrBase.toFixed(1) + '% base');
+    setText('tornado-axis-hi',  hiLabel);
+
+    // Baseline note
+    note.innerHTML = 'Baseline IRR: <strong>' + irrBase.toFixed(1) + '%</strong> · Bars show worst/best IRR when each variable moves ±20% · Red = lower IRR · Green = higher IRR';
+    note.style.display = '';
+
+    chart.style.display = '';
+    empty.style.display = 'none';
+    axis.style.display  = '';
+  }
+
+  // ── Monte Carlo ──────────────────────────────────────────────
+
+  var MC_RUNNING = false;
+  var MC_RESULTS = [];
+
+  /** Triangular distribution sample */
+  function triSample(lo, mode, hi) {
+    var u = Math.random();
+    var fc = (mode - lo) / (hi - lo);
+    if (u < fc) return lo + Math.sqrt(u * (hi - lo) * (mode - lo));
+    return hi - Math.sqrt((1 - u) * (hi - lo) * (hi - mode));
+  }
+
+  function runMonteCarlo() {
+    if (MC_RUNNING) return;
+    var c = calculate();
+    if (!c.hasData || c.v.purchasePrice <= 0 || c.v.monthlyRent <= 0) {
+      alert('Enter purchase price, interest rate, and rent first.');
+      return;
+    }
+
+    MC_RUNNING = true;
+    MC_RESULTS = [];
+    var btn = el('mc-run-btn');
+    if (btn) btn.disabled = true;
+
+    // Switch to running state
+    el('mc-idle').style.display    = 'none';
+    el('mc-results').style.display = 'none';
+    el('mc-running').style.display = '';
+
+    var base = {
+      purchasePrice:    c.v.purchasePrice,
+      downPayment:      c.v.downPayment,
+      interestRate:     c.v.interestRate,
+      monthlyRent:      c.v.monthlyRent,
+      vacancyRate:      c.v.vacancyRate,
+      monthlyOpEx:      Math.max(0, c.totalMonthlyCosts - c.pi),
+      rentGrowthRate:   c.v.rentGrowthRate,
+      expenseGrowthRate:c.v.expenseGrowthRate,
+      appreciationRate: apprRate,
+      totalCashToClose: c.totalCashToClose,
+      sellingCostRate:  (c.v.sellCommPct / 100) + 0.0033
+    };
+
+    var TOTAL = 1000;
+    var BATCH = 50;  // iterations per rAF frame
+    var done  = 0;
+
+    function runBatch() {
+      var limit = Math.min(done + BATCH, TOTAL);
+      for (var i = done; i < limit; i++) {
+        var p = {
+          purchasePrice:    base.purchasePrice,
+          downPayment:      base.downPayment,
+          totalCashToClose: base.totalCashToClose,
+          sellingCostRate:  base.sellingCostRate,
+          interestRate:     triSample(
+                              Math.max(1, base.interestRate - 2),
+                              base.interestRate,
+                              base.interestRate + 2.5),
+          monthlyRent:      triSample(base.monthlyRent * 0.80, base.monthlyRent, base.monthlyRent * 1.25),
+          vacancyRate:      triSample(3, base.vacancyRate, 18),
+          monthlyOpEx:      triSample(base.monthlyOpEx * 0.85, base.monthlyOpEx, base.monthlyOpEx * 1.30),
+          rentGrowthRate:   triSample(0, base.rentGrowthRate, 5),
+          expenseGrowthRate:triSample(1.5, base.expenseGrowthRate, 5.5),
+          appreciationRate: triSample(0, base.appreciationRate, 7)
+        };
+        var irr = sensitivityIRR(p);
+        if (irr !== null) MC_RESULTS.push(irr);
+      }
+      done = limit;
+
+      // Update progress bar
+      var pct = Math.round(done / TOTAL * 100);
+      setText('mc-progress-pct', pct + '%');
+      var fill = el('mc-progress-fill');
+      if (fill) fill.style.width = pct + '%';
+
+      if (done < TOTAL) {
+        requestAnimationFrame(runBatch);
+      } else {
+        finishMonteCarlo();
+      }
+    }
+
+    requestAnimationFrame(runBatch);
+  }
+
+  function finishMonteCarlo() {
+    MC_RUNNING = false;
+    var btn = el('mc-run-btn');
+    if (btn) { btn.disabled = false; btn.textContent = '↺ Re-run'; }
+
+    el('mc-running').style.display = 'none';
+    el('mc-results').style.display = '';
+
+    var sorted = MC_RESULTS.slice().sort(function(a, b) { return a - b; });
+    var n = sorted.length;
+    if (n === 0) {
+      el('mc-idle').textContent = 'No valid results — check inputs.';
+      el('mc-idle').style.display = '';
+      return;
+    }
+
+    function pct(p) { return sorted[Math.max(0, Math.round(p / 100 * n) - 1)]; }
+
+    var p10 = pct(10), p50 = pct(50), p90 = pct(90);
+
+    function fmtIRR(v) { return (v >= 0 ? '' : '−') + Math.abs(v).toFixed(1) + '%'; }
+    setText('mc-p10', fmtIRR(p10));
+    setText('mc-p50', fmtIRR(p50));
+    setText('mc-p90', fmtIRR(p90));
+
+    // Color the median
+    var p50El = el('mc-p50');
+    if (p50El) p50El.style.color = p50 >= 12 ? 'var(--green)' : p50 >= 8 ? 'var(--yellow)' : 'var(--red)';
+
+    // Histogram
+    drawMCHistogram(sorted, p10, p50, p90);
+
+    // Summary note
+    var pos = sorted.filter(function(v) { return v > 0; }).length;
+    setText('mc-summary-note',
+      'Based on ' + n + ' valid scenarios out of 1,000. ' +
+      Math.round(pos / n * 100) + '% of scenarios show positive IRR. ' +
+      'Distributions: rent ±25%, vacancy 3–18%, appreciation 0–7%, ' +
+      'interest ±2.5%, expenses ±30%, rent growth 0–5% (triangular).');
+  }
+
+  function drawMCHistogram(sorted, p10, p50, p90) {
+    var canvas = el('mc-canvas');
+    if (!canvas || !canvas.getContext) return;
+    var ctx = canvas.getContext('2d');
+    var W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+
+    var lo = sorted[0], hi = sorted[sorted.length - 1];
+    var range = hi - lo;
+    if (range < 0.1) range = 0.1;
+
+    var BINS = 40;
+    var binSize = range / BINS;
+    var bins = new Array(BINS).fill(0);
+    sorted.forEach(function(v) {
+      var idx = Math.min(BINS - 1, Math.floor((v - lo) / binSize));
+      bins[idx]++;
+    });
+    var maxBin = Math.max.apply(null, bins);
+
+    var PAD_L = 4, PAD_R = 4, PAD_T = 10, PAD_B = 22;
+    var cw = W - PAD_L - PAD_R;
+    var ch = H - PAD_T - PAD_B;
+    var bw = cw / BINS;
+
+    // Draw bins
+    bins.forEach(function(count, idx) {
+      var x  = PAD_L + idx * bw;
+      var bh = (count / maxBin) * ch;
+      var y  = PAD_T + (ch - bh);
+      var binLo = lo + idx * binSize;
+      var binHi = binLo + binSize;
+      // Color: red if below 0, green if above 12%, yellow in between
+      if (binHi <= 0)  ctx.fillStyle = '#fca5a5';
+      else if (binLo >= 12) ctx.fillStyle = '#86efac';
+      else             ctx.fillStyle = '#fcd34d';
+      ctx.fillRect(x + 0.5, y, bw - 1, bh);
+    });
+
+    // Percentile lines
+    function xForIRR(v) { return PAD_L + ((v - lo) / range) * cw; }
+
+    function drawVLine(v, color, label) {
+      var x = xForIRR(v);
+      ctx.strokeStyle = color; ctx.lineWidth = 1.5;
+      ctx.setLineDash([3, 2]);
+      ctx.beginPath(); ctx.moveTo(x, PAD_T - 4); ctx.lineTo(x, H - PAD_B); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = color;
+      ctx.font = '9px -apple-system, system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(label, x, H - PAD_B + 10);
+    }
+
+    drawVLine(p10, '#dc2626', 'P10');
+    drawVLine(p50, '#2563eb', 'P50');
+    drawVLine(p90, '#16a34a', 'P90');
+
+    // x-axis labels (lo and hi)
+    ctx.fillStyle = '#9ca3af';
+    ctx.font = '9px -apple-system, system-ui, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText(lo.toFixed(0) + '%', PAD_L, H - PAD_B + 10);
+    ctx.textAlign = 'right';
+    ctx.fillText(hi.toFixed(0) + '%', W - PAD_R, H - PAD_B + 10);
+  }
+
   function updateUI() {
     // Auto-populate property tax and maintenance from purchase price (unless user has overridden)
     // Also skip auto-populate if the user is actively focused on the field (prevents overwriting while typing)
@@ -3058,6 +3643,9 @@
     });
 
     var c = calculate();
+
+    // Sensitivity: update tornado diagram on every recalc (cheap — 12 IRR calls)
+    runTornado(c);
 
     // Down payment display — shows % in $ mode, shows $ amount in % mode
     if (dpMode === '%') {
@@ -3559,6 +4147,10 @@
       amortTbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:16px; color:var(--text-muted); font-family:inherit;">Enter purchase price and interest rate above</td></tr>';
     }
 
+    // Verdict and sensitivity
+    updateVerdict(c);
+    updateSensitivity(c);
+
     // Update compare count
     updateCompareCount();
   }
@@ -3586,6 +4178,100 @@
       el('monthly-rent-u1').value = el('monthly-rent').value;
     }
     updateUI();
+  }
+
+  // ─────────────────────────────────────────────────────────────
+  // Tenant Strategy Selector (duplex mode only)
+  // ─────────────────────────────────────────────────────────────
+  var activeTenantStrategy = null;
+
+  var TENANT_STRATEGIES = {
+    student: {
+      vacancy:    10,
+      rentGrowth: 3.0,
+      note: '<strong>Vacancy 10% · Rent growth 3%/yr · 9–12 month leases</strong><br>' +
+            'Summer vacancies common when leases end May–August; expect ~1 month turnover cost per cycle. ' +
+            'Peak demand in Aug–Sep. Strong fit for Marcy-Holmes, Dinkytown, Cedar-Riverside, and Como neighborhoods near the University of Minnesota. ' +
+            'Rent growth tracks enrollment and neighborhood demand.'
+    },
+    youngpro: {
+      vacancy:    6,
+      rentGrowth: 2.5,
+      note: '<strong>Vacancy 6% · Rent growth 2.5%/yr · 12–24 month leases</strong><br>' +
+            'Reliable mid-range tenants with steady income. Typical 1–2 year leases, ~0.5 months turnover cost per cycle. ' +
+            'Market-rate rent with demand driven by Minneapolis employment base. ' +
+            'Well-suited to Uptown, Longfellow, North Loop, and Nokomis neighborhoods.'
+    },
+    longterm: {
+      vacancy:    4,
+      rentGrowth: 2.0,
+      note: '<strong>Vacancy 4% · Rent growth 2%/yr · Multi-year leases</strong><br>' +
+            'Below-market rent offset by near-zero turnover — minimal advertising, cleaning, and lost-income costs. ' +
+            'Consistent occupancy and a stable neighbor relationship. ' +
+            'Ideal when building stability and community matter as much as maximizing rent. ' +
+            'Common fit for family-oriented Minneapolis neighborhoods like Powderhorn, Longfellow, and South Minneapolis.'
+    }
+  };
+
+  var VACANCY_NOTE_DEFAULT = 'Minneapolis ~5–8% historically · 8% default is conservative';
+  var RENT_GROWTH_NOTE_DEFAULT = 'Minneapolis rents grew ~2–4%/yr historically · 2.5% default';
+
+  function setTenantStrategy(type) {
+    var s = TENANT_STRATEGIES[type];
+    if (!s) return;
+
+    // Only operates in duplex mode
+    if (activeMode !== 'duplex') return;
+
+    // Toggle off if clicking the already-active strategy
+    if (activeTenantStrategy === type) {
+      clearTenantStrategy();
+      return;
+    }
+
+    activeTenantStrategy = type;
+
+    // Soft-set input values (user can still override after this)
+    var vacEl = el('vacancy-rate');
+    var rgEl  = el('rent-growth-rate');
+    if (vacEl) vacEl.value = s.vacancy;
+    if (rgEl)  rgEl.value  = s.rentGrowth;
+
+    // Update vacancy field-note to reflect the strategy
+    var vacNote = el('vacancy-note');
+    if (vacNote) vacNote.textContent = s.vacancy + '% — set by ' + ['Student','Young Pro','Long-term'][['student','youngpro','longterm'].indexOf(type)] + ' profile · edit freely to override';
+
+    // Persist to cookie
+    setCookie('mpce_tenant_strategy', type);
+
+    // Update button states
+    ['student','youngpro','longterm'].forEach(function(k) {
+      var btn = el('ts-btn-' + k);
+      if (btn) btn.classList.toggle('active', k === type);
+    });
+
+    // Show strategy note
+    var note = el('ts-note');
+    if (note) {
+      note.innerHTML = s.note;
+      note.style.display = '';
+    }
+
+    updateUI();
+  }
+
+  function clearTenantStrategy() {
+    activeTenantStrategy = null;
+    ['student','youngpro','longterm'].forEach(function(k) {
+      var btn = el('ts-btn-' + k);
+      if (btn) btn.classList.remove('active');
+    });
+    var note = el('ts-note');
+    if (note) note.style.display = 'none';
+    // Restore default vacancy note
+    var vacNote = el('vacancy-note');
+    if (vacNote) vacNote.textContent = VACANCY_NOTE_DEFAULT;
+    setCookie('mpce_tenant_strategy', '');
   }
 
   // Down payment mode toggle
@@ -4017,6 +4703,10 @@
     var savedDpMode = getCookie('mpce_dp_mode');
     if (savedDpMode === '$' || savedDpMode === '%') setDpMode(savedDpMode);
 
+    // Restore tenant strategy
+    var savedStrategy = getCookie('mpce_tenant_strategy');
+    if (savedStrategy && TENANT_STRATEGIES[savedStrategy]) setTenantStrategy(savedStrategy);
+
     // Save trueCashYear
     var savedTcYear = getCookie('mpce_true_cash_year');
     if (savedTcYear !== null) { trueCashYear = parseInt(savedTcYear) || 1; }
@@ -4051,9 +4741,220 @@
       if (savedAgent !== null && el('buyer-agent-pct')) el('buyer-agent-pct').value = savedAgent;
     }
 
+    // Load from URL hash if present
+    loadFromHash();
+
     // Initial render
     updateUI();
   });
+
+  // ─────────────────────────────────────────────────────────────
+  // Deal Verdict
+  // ─────────────────────────────────────────────────────────────
+  function updateVerdict(c) {
+    var gradeEl   = el('verdict-grade');
+    var titleEl   = el('verdict-title');
+    var subEl     = el('verdict-sub');
+    var bulletsEl = el('verdict-bullets');
+    if (!gradeEl || !titleEl || !bulletsEl) return;
+
+    if (!c.hasData || c.v.purchasePrice <= 0 || c.v.monthlyRent <= 0) {
+      gradeEl.textContent = '—';
+      gradeEl.className = 'grade-badge grade-na';
+      titleEl.textContent = 'Enter price & rent above to see your verdict';
+      subEl.textContent = 'Fill in Purchase Details and Rental Income in the left panel';
+      bulletsEl.innerHTML = '';
+      return;
+    }
+
+    var net = c.netCost;
+    var comparableRent = 1500;
+    var savings = comparableRent - net;
+    var grade, gradeClass, mainTitle;
+
+    if (net <= 700)       { grade = 'A';  gradeClass = 'grade-a'; mainTitle = 'Excellent owner-occupant deal'; }
+    else if (net <= 1200) { grade = 'B+'; gradeClass = 'grade-b'; mainTitle = 'Strong primary home case'; }
+    else if (net <= 1600) { grade = 'B';  gradeClass = 'grade-b'; mainTitle = 'Good as a primary home'; }
+    else if (net <= 2000) { grade = 'C';  gradeClass = 'grade-c'; mainTitle = 'Comparable to renting nearby'; }
+    else                  { grade = 'D';  gradeClass = 'grade-d'; mainTitle = 'More expensive than renting'; }
+
+    gradeEl.textContent = grade;
+    gradeEl.className = 'grade-badge ' + gradeClass;
+    titleEl.textContent = mainTitle;
+    subEl.textContent = 'Duplex owner-occupant · Minneapolis market · 2025–2026';
+
+    var bullets = [];
+
+    if (savings >= 200) {
+      bullets.push({ icon: '✅', text: 'Effective housing cost is ' + fc(net) + '/mo — about ' + fc(savings) + '/mo less than renting a comparable Minneapolis unit.' });
+    } else if (savings >= 0) {
+      bullets.push({ icon: '✅', text: 'Effective housing cost (' + fc(net) + '/mo) is roughly on par with renting nearby (~' + fc(comparableRent) + '/mo), but you\'re building equity.' });
+    } else {
+      bullets.push({ icon: '⚠️', text: 'Effective housing cost (' + fc(net) + '/mo) is about ' + fc(-savings) + '/mo more than renting a comparable Minneapolis unit (~' + fc(comparableRent) + '/mo).' });
+    }
+
+    if (c.netMonthlyCF >= 0) {
+      bullets.push({ icon: '✅', text: 'If you move out and rent both units, the property is cash-flow positive (+' + fc(c.netMonthlyCF) + '/mo) — it can support itself as a rental.' });
+    } else if (c.netMonthlyCF >= -500) {
+      bullets.push({ icon: '📋', text: 'If you move out and rent both units, cash flow is −' + fc(Math.abs(c.netMonthlyCF)) + '/mo. Owner-occupancy is key to making this work.' });
+    } else {
+      bullets.push({ icon: '⚠️', text: 'If you move out, cash flow is −' + fc(Math.abs(c.netMonthlyCF)) + '/mo. Only makes financial sense while you live in one unit.' });
+    }
+
+    if (c.breakEvenSaleYear > 0 && c.breakEvenSaleYear <= 6) {
+      bullets.push({ icon: '✅', text: 'You\'d recover your full investment on a sale starting year ' + c.breakEvenSaleYear + '.' });
+    } else if (c.breakEvenSaleYear > 6 && c.breakEvenSaleYear <= 10) {
+      bullets.push({ icon: '⏱', text: 'Plan to hold at least ' + c.breakEvenSaleYear + ' years to recover your investment on a sale.' });
+    } else {
+      bullets.push({ icon: '⚠️', text: 'At current appreciation and rent, break-even on a sale takes more than 10 years. Consider higher rent or a lower price.' });
+    }
+
+    if (c.v.cashReserve > 0) {
+      if (!c.reserveMet && c.cashRemaining < 0) {
+        bullets.push({ icon: '🔴', text: 'Cash to close (' + fc(c.totalCashToClose) + ') exceeds your deployment budget. Consider a lower down payment or more saved cash.' });
+      } else if (!c.reserveMet) {
+        bullets.push({ icon: '⚠️', text: 'Only ' + fc(Math.max(0, c.cashRemaining)) + ' remains after closing, below your ' + fc(c.v.cashReserve) + ' reserve target.' });
+      } else {
+        bullets.push({ icon: '✅', text: fc(c.cashRemaining) + ' remaining after closing meets your ' + fc(c.v.cashReserve) + ' reserve target.' });
+      }
+    }
+
+    bulletsEl.innerHTML = bullets.map(function(b) {
+      return '<div class="verdict-bullet"><span class="vb-icon">' + b.icon + '</span><span>' + b.text + '</span></div>';
+    }).join('');
+  }
+
+  // ─────────────────────────────────────────────────────────────
+  // Rate & Rent Sensitivity Table
+  // ─────────────────────────────────────────────────────────────
+  function updateSensitivity(c) {
+    var thead = el('sens-thead');
+    var tbody = el('sens-tbody');
+    var card  = el('sensitivity-card');
+    if (!thead || !tbody) return;
+
+    if (!c.hasData || c.v.purchasePrice <= 0 || c.v.monthlyRent <= 0) {
+      if (card) card.style.display = 'none';
+      return;
+    }
+    if (card) card.style.display = '';
+
+    var baseRate = c.v.interestRate;
+    var baseRent = c.v.monthlyRent;
+    var rateDeltas = [-1, -0.5, 0, 0.5, 1];
+    var rentDeltas = [-200, 0, 200];
+
+    var thCols = rentDeltas.map(function(d) {
+      return '<th>' + (d === 0 ? 'Rent ' + fc(baseRent) : (d > 0 ? '+' : '−') + '$' + Math.abs(d) + '/mo') + '</th>';
+    });
+    thead.innerHTML = '<tr><th class="row-label">Rate</th>' + thCols.join('') + '</tr>';
+
+    function costAt(rate, rent) {
+      var loan = c.loanAmount;
+      var n = c.v.loanTerm * 12;
+      var pi = 0;
+      if (loan > 0 && rate > 0) {
+        var r = (rate / 100) / 12;
+        var f = Math.pow(1 + r, n);
+        pi = loan * (r * f) / (f - 1);
+      } else if (loan > 0) {
+        pi = loan / n;
+      }
+      var totalCosts = pi + c.v.monthlyTax + c.v.monthlyIns + c.monthlyPmi + c.v.monthlyMaint + c.monthlyUtils + c.pmCost;
+      var effRentVal = rent * (1 - c.v.vacancyRate / 100);
+      return Math.round(totalCosts - effRentVal);
+    }
+
+    var rows = rateDeltas.map(function(rd) {
+      var rate = Math.max(0.1, baseRate + rd);
+      var isCurrent = rd === 0;
+      var cells = rentDeltas.map(function(rentD) {
+        var rent = Math.max(0, baseRent + rentD);
+        var cost = costAt(rate, rent);
+        var cls = cost <= 1000 ? 'sens-cell-good' : cost <= 1600 ? 'sens-cell-warn' : 'sens-cell-bad';
+        return '<td class="' + cls + '">' + fc(Math.abs(cost)) + (cost < 0 ? ' surplus' : '') + '</td>';
+      });
+      var rateLabel = rate.toFixed(2) + '%' + (rd === 0 ? ' ◀' : '');
+      return '<tr' + (isCurrent ? ' class="sens-current"' : '') + '>' +
+        '<td class="row-label">' + rateLabel + '</td>' +
+        cells.join('') + '</tr>';
+    });
+    tbody.innerHTML = rows.join('');
+  }
+
+  // ─────────────────────────────────────────────────────────────
+  // Shareable URL
+  // ─────────────────────────────────────────────────────────────
+  var URL_FIELDS = [
+    'purchase-price','down-payment','down-payment-pct','interest-rate',
+    'monthly-rent','vacancy-rate','monthly-tax','monthly-insurance','monthly-maint',
+    'rent-growth-rate','expense-growth-rate','total-cash','cash-used','cash-reserve',
+    'property-address'
+  ];
+
+  function encodeShareURL() {
+    var params = [];
+    URL_FIELDS.forEach(function(id) {
+      var inp = el(id);
+      if (inp && inp.value) params.push(encodeURIComponent(id) + '=' + encodeURIComponent(inp.value));
+    });
+    params.push('mode=' + activeMode);
+    params.push('dpmode=' + dpMode);
+    params.push('loantype=' + activeLoanType);
+    params.push('loanterm=' + activeTerm);
+    if (!agentSellerPays) params.push('agentpayer=buyer');
+    return window.location.href.split('#')[0] + '#' + params.join('&');
+  }
+
+  function copyShareLink() {
+    var url = encodeShareURL();
+    var btn = el('btn-copy-link');
+    function flash() {
+      if (btn) { btn.textContent = '✓ Copied!'; btn.classList.add('copied'); }
+      setTimeout(function() {
+        if (btn) { btn.textContent = '🔗 Copy Link'; btn.classList.remove('copied'); }
+      }, 2200);
+    }
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(url).then(flash).catch(function() { fallbackCopy(url); flash(); });
+    } else {
+      fallbackCopy(url); flash();
+    }
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.cssText = 'position:fixed;left:-9999px;top:0;';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch(e) {}
+    document.body.removeChild(ta);
+  }
+
+  function loadFromHash() {
+    var hash = window.location.hash.slice(1);
+    if (!hash) return;
+    var params = {};
+    hash.split('&').forEach(function(pair) {
+      var idx = pair.indexOf('=');
+      if (idx > 0) params[decodeURIComponent(pair.slice(0, idx))] = decodeURIComponent(pair.slice(idx + 1));
+    });
+    URL_FIELDS.forEach(function(id) {
+      if (params[id] !== undefined) {
+        var inp = el(id);
+        if (inp) {
+          inp.value = params[id];
+          if (id === 'monthly-tax' || id === 'monthly-maint' || id === 'monthly-insurance') inp.dataset.auto = 'false';
+        }
+      }
+    });
+    if (params['mode'] === 'duplex' || params['mode'] === 'house') switchMode(params['mode']);
+    if (params['dpmode'] === '$' || params['dpmode'] === '%') setDpMode(params['dpmode']);
+    if (params['loantype']) activeLoanType = params['loantype'];
+    if (params['loanterm']) activeTerm = parseInt(params['loanterm']) || 30;
+    if (params['agentpayer'] === 'buyer') setAgentPayer('buyer');
+  }
 </script>
 </body>
 </html>
